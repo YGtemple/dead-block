@@ -1,0 +1,122 @@
+/* Touch extension for the existing full-canvas ruin. No external assets. */
+:root{--view-w:100vw;--view-h:100vh;--view-left:0px;--view-top:0px;--safe-top:max(12px,env(safe-area-inset-top,0px));--safe-right:max(12px,env(safe-area-inset-right,0px));--safe-bottom:max(12px,env(safe-area-inset-bottom,0px));--safe-left:max(12px,env(safe-area-inset-left,0px));--ui-surface:rgba(12,14,18,.88);--ui-line:rgba(232,228,220,.24);--ui-gold:#d6b76d}
+@supports(height:100dvh){:root{--view-h:100dvh}}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,#game:focus-visible{outline:2px solid #ffe9a8;outline-offset:3px}
+#game{position:fixed;left:var(--view-left);top:var(--view-top);width:var(--view-w);height:var(--view-h);touch-action:none}
+#mobile-controls{position:fixed;left:var(--view-left);top:var(--view-top);width:var(--view-w);height:var(--view-h);z-index:70;pointer-events:none}
+#mobile-controls button,.game-sheet button,.panel-close,.dialog-actions button,#start-game,.entry-mode button{min-height:44px;min-width:44px;border:1px solid var(--ui-line);border-radius:6px;background:var(--ui-surface);color:#e8e4dc;letter-spacing:.04em;font-size:13px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background 100ms,border-color 100ms}
+#mobile-controls button{pointer-events:auto}
+#mobile-controls button:active,.game-sheet button:active,.dialog-actions button:active{background:#4c4434;border-color:var(--ui-gold)}
+button[aria-pressed=true]{border-color:var(--ui-gold)!important;background:#3b3426!important;color:#ffe9a8!important}
+#game-tools-nav{position:absolute;top:var(--safe-top);right:calc(var(--safe-right) + 144px);display:flex;gap:8px;z-index:3}
+#game-tools-nav button{width:44px;height:44px;padding:0}
+#touch-look{position:absolute;inset:0 0 0 42%;pointer-events:auto;touch-action:none;z-index:0}
+#touch-play-controls{position:absolute;inset:0;pointer-events:none}
+body[data-input-mode=pc] #touch-play-controls,body[data-input-mode=pc] #touch-look{display:none}
+#touch-stick{position:absolute;left:var(--safe-left);bottom:calc(var(--safe-bottom) + 4px);width:120px;height:120px;border:1px solid #e8e4dc45;border-radius:50%;background:radial-gradient(circle,#14171c2b 43%,#e8e4dc08 44%,#0c0e1245 70%);pointer-events:auto;touch-action:none;z-index:2}
+#touch-stick-thumb{position:absolute;width:44px;height:44px;left:calc(50% - 22px);top:calc(50% - 22px);border:1px solid #d6b76d8c;border-radius:50%;background:#171a20a3;box-shadow:0 1px 8px #0005;pointer-events:none}
+.stick-caption{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:2px;color:#e8e4dca3;pointer-events:none}
+#touch-sprint{position:absolute;left:calc(var(--safe-left) + 128px);bottom:calc(var(--safe-bottom) + 4px);width:48px;height:48px;touch-action:none!important;z-index:2}
+#touch-combat{position:absolute;right:var(--safe-right);bottom:calc(var(--safe-bottom) + 44px);width:136px;height:188px;pointer-events:none;z-index:2}
+#touch-combat button{position:absolute;min-width:0;padding:0 3px}
+#touch-attack{right:0;bottom:64px;width:64px;height:64px;border-radius:50%!important;border-color:#d6b76d9c!important;background:#18191ec9!important;touch-action:none!important;font-size:15px!important}
+#touch-crouch{right:72px;bottom:72px;width:48px;height:48px}
+#touch-jump{right:72px;bottom:0;width:48px;height:48px;touch-action:none!important}
+#touch-reload{right:0;bottom:0;width:48px;height:48px}
+#touch-weapon{right:0;bottom:140px;width:88px;height:44px;display:flex;flex-direction:column;justify-content:center;gap:0;line-height:1.25}
+#touch-weapon-name{font-size:11px;white-space:nowrap}
+#touch-ammo{font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:0;font-weight:600}
+#touch-interact{position:absolute;left:50%;bottom:calc(var(--safe-bottom) + 4px);transform:translateX(-50%);width:112px;min-height:48px;padding:6px 8px;color:#ffe9a8!important;border-color:#d6b76d8c!important;background:#201e18d9!important;z-index:2;font-size:12px!important;line-height:1.35}
+#game-ui-backdrop{position:fixed;left:var(--view-left);top:var(--view-top);width:var(--view-w);height:var(--view-h);background:#05070a52;z-index:80;touch-action:manipulation}
+.game-sheet,.panel{z-index:90;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,calc(var(--view-w) - var(--safe-left) - var(--safe-right)));max-height:calc(var(--view-h) - var(--safe-top) - var(--safe-bottom) - 12px);overflow:hidden;border:1px solid #e8e4dc33;border-radius:8px;background:#0c0e12f5;color:#e8e4dc;padding:0;box-shadow:0 16px 60px #0007;font-size:15px;line-height:1.6}
+.game-sheet{display:flex;flex-direction:column}
+.panel.open{display:flex;flex-direction:column}
+.sheet-heading{display:flex;flex:none;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:8px 12px 8px 20px;border-bottom:1px solid #e8e4dc24;background:#14171d;position:relative}
+.sheet-heading h2,.sheet-heading .panel-title{margin:0;font-size:17px;letter-spacing:2px}
+.sheet-heading button{flex:none;min-width:48px;min-height:48px;padding:0 8px;background:#ffffff08;border:1px solid var(--ui-line);border-radius:5px;font-size:13px}
+.sheet-body{overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:16px 20px 20px;min-height:0;-webkit-user-select:text;user-select:text}
+.world-live-note{margin:0 0 16px;font-size:13px;color:#c9c4b9}
+.tool-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool-actions button{min-height:48px;line-height:1.4;padding:8px}
+.weapon-choices{grid-template-columns:repeat(3,1fr)}
+.game-sheet fieldset{margin:20px 0 0;border:0;padding:0}
+.game-sheet legend{font-size:13px;color:#c9c4b9;margin:0 0 8px;letter-spacing:1px}
+.setting-note{font-size:12px;color:#a8a59e;margin:8px 0 0}
+.panel .panel-hint{padding:10px 0 0;font-size:12px;color:#a8a59e}
+#dialog{z-index:90;pointer-events:auto;bottom:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:min(480px,calc(var(--view-w) - var(--safe-left) - var(--safe-right)));max-height:calc(var(--view-h) - var(--safe-top) - var(--safe-bottom) - 12px);padding:20px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#0c0e12f5;border-radius:8px}
+#dialog-speaker{font-size:16px;color:#ffe9a8;margin-bottom:12px}
+#dialog-line{font-size:15px;line-height:1.7}
+#dialog-hint{font-size:12px;margin:12px 0;color:#aaa69d}
+.dialog-actions{display:flex;gap:8px;position:sticky;bottom:0;padding:8px 0 0;background:#0c0e12}
+.dialog-actions button{min-height:48px;padding:8px 20px;flex:1}
+#dialog-continue{color:#ffe9a8;border-color:#d6b76d8c;background:#322b1e}
+.sequel-map{z-index:90!important;top:50%!important;right:auto!important;left:50%!important;transform:translate(-50%,-50%);width:min(420px,calc(var(--view-w) - var(--safe-left) - var(--safe-right)))!important;max-height:calc(var(--view-h) - var(--safe-top) - var(--safe-bottom) - 12px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;border-radius:8px!important;background:#0c0e12f5!important}
+.sequel-map-head{min-height:64px;display:flex;align-items:center}
+.sequel-map-close{width:48px!important;height:48px!important;min-width:48px;font-size:13px!important}
+.sequel-map canvas{touch-action:pan-y}
+#lock-overlay{z-index:100;cursor:default;overflow:auto;padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);height:var(--view-h);backdrop-filter:none;-webkit-backdrop-filter:none}
+#lock-overlay .card{width:min(490px,100%);max-height:100%;overflow:auto;padding:30px 32px;border-color:#e8e4dc2b}
+#entry-controls-help{white-space:pre-line;line-height:1.7;opacity:.8!important}
+#start-game{display:block;width:100%;min-height:48px;margin:22px 0 12px;background:#463b25;color:#ffe9a8;border-color:#d6b76d88;font-size:15px}
+.entry-mode{display:flex;justify-content:center;gap:8px}
+.entry-mode button{padding:8px 20px}
+#ending{z-index:100}
+.ending-card{max-height:calc(var(--view-h) - 32px);max-width:calc(var(--view-w) - 24px);overflow:auto}
+#ending-restart{min-height:48px}
+/* Leave Netlify's injected lower-right 174 x 40 HUD visible and uncovered. */
+#weapon-hud{bottom:64px}
+#hint{bottom:56px}
+body[data-input-mode=touch] #hint,body[data-input-mode=touch] #drag-hint,body[data-input-mode=touch] #weapon-hud,body[data-input-mode=touch] #prompt{display:none!important}
+body[data-input-mode=touch] #hud{left:calc(var(--view-left) + var(--safe-left));top:calc(var(--view-top) + var(--safe-top))}
+body[data-input-mode=touch] .bars{gap:6px}
+body[data-input-mode=touch] .bar{gap:6px}
+body[data-input-mode=touch] .label{font-size:11px;width:28px;letter-spacing:0}
+body[data-input-mode=touch] .track{width:114px;height:8px}
+body[data-input-mode=touch] .clock-row{gap:8px;margin-top:6px}
+body[data-input-mode=touch] #clock{font-size:15px}
+body[data-input-mode=touch] #phase{font-size:11px}
+body[data-input-mode=touch] #quest-tracker{left:var(--safe-left);top:calc(var(--safe-top) + 64px);width:min(230px,calc(var(--view-w) - 230px));z-index:75}
+body[data-input-mode=touch] .quest-card{width:100%;padding:0 8px;background:#0c0e12a6;border-color:#e8e4dc1f}
+body[data-input-mode=touch] .quest-tracker-head{min-height:44px;gap:0}
+body[data-input-mode=touch] .quest-tracker-title{font-size:12px}
+body[data-input-mode=touch] .quest-tracker-toggle{height:44px;width:44px;min-width:44px}
+body[data-input-mode=touch] .quest-tracker-body{padding:0 0 8px}
+body[data-input-mode=touch] .quest-tracker-objective{font-size:12px;line-height:1.4}
+body[data-input-mode=touch] .quest-tracker-hint{display:none!important}
+body[data-input-mode=touch] .sequel-minimap{right:var(--safe-right)!important;top:var(--safe-top)!important;width:80px!important;height:80px!important}
+body[data-input-mode=touch] #game-tools-nav{right:calc(var(--safe-right) + 92px)}
+body[data-input-mode=touch] #feed{top:calc(var(--safe-top) + 104px);right:var(--safe-right);font-size:11px;max-width:180px;pointer-events:none}
+body[data-input-mode=touch] #toast{bottom:calc(var(--safe-bottom) + 194px);max-width:min(320px,65vw);z-index:95;font-size:13px;pointer-events:none}
+body[data-input-mode=touch] #medkit-hud{display:none}
+body[data-game-modal=true] .quest-tracker-toggle{pointer-events:none}
+@media(orientation:portrait){
+  body[data-input-mode=touch] .sequel-minimap{width:64px!important;height:64px!important}
+  body[data-input-mode=touch] #game-tools-nav{top:calc(var(--safe-top) + 72px);right:var(--safe-right)}
+  body[data-input-mode=touch] #quest-tracker{width:calc(var(--view-w) - var(--safe-left) - var(--safe-right) - 112px);max-width:240px;top:calc(var(--safe-top) + 64px)}
+  #touch-sprint{left:var(--safe-left);bottom:calc(var(--safe-bottom) + 140px)}
+  #touch-interact{bottom:calc(var(--safe-bottom) + 196px);width:96px}
+  body[data-input-mode=touch] #feed{top:calc(var(--safe-top) + 128px);max-width:130px}
+  #lock-overlay .card{padding:24px 20px}
+  #lock-overlay h1{font-size:28px;letter-spacing:4px}
+}
+@media(max-height:360px){
+  body[data-input-mode=touch] .sequel-minimap{width:64px!important;height:64px!important}
+  body[data-input-mode=touch] #game-tools-nav{right:calc(var(--safe-right) + 76px)}
+  body[data-input-mode=touch] .quest-tracker-body{display:none}
+  body[data-input-mode=touch] #quest-tracker{top:calc(var(--safe-top) + 56px);max-width:200px}
+  #lock-overlay .card{padding:16px 24px}
+  #lock-overlay h1{font-size:26px;margin-bottom:4px}
+  #lock-overlay .small{margin-top:10px}
+  #start-game{margin-top:12px}
+  .sheet-heading{min-height:56px;padding-block:4px}
+  .sheet-body{padding:12px 16px}
+  .sequel-map-canvas{max-height:160px}
+}
+body[data-input-mode=touch] #quest-tracker.quest-card{padding:0 8px;background:#0c0e12a6;border-color:#e8e4dc1f}
+body[data-input-mode=touch] #quest-stage.quest-tracker-title{font-size:12px;letter-spacing:1px}
+body[data-input-mode=touch] #quest-objective.quest-tracker-objective{font-size:12px;line-height:1.4}
+body[data-input-mode=touch] #quest-tracker .quest-tracker-body{margin-top:0}
+.sequel-map-header{min-height:56px;display:flex;align-items:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

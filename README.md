@@ -1,8 +1,8 @@
 # Dead Block
 
-**[▶ 立即试玩](https://ygtemple.github.io/dead-block/)**　·　[操作指南](#操作指南)　·　[本地运行](#本地运行)
+**[▶ 立即试玩](https://dead-block.netlify.app/)**　·　[GitHub Pages 备用入口](https://ygtemple.github.io/dead-block/)　·　[操作指南](#操作指南)　·　[移动端验收](docs/MOBILE-VALIDATION.md)　·　[本地运行](#本地运行)
 
-中文 · 桌面浏览器 · 第一人称废墟生存垂直切片
+中文 · PC 与触控浏览器 · 第一人称废墟生存垂直切片
 
 > 17:30，黄昏。穿过废弃街区，寻找幸存者，让广播重新响起。
 
@@ -24,13 +24,21 @@
 | --- | --- |
 | [![游戏地图实机截图：街区位置、建筑标记和当前任务目标](docs/images/map.png)](docs/images/map.png) | [![背包实机截图：医疗包、食物、水、任务物品及备用弹药](docs/images/inventory.png)](docs/images/inventory.png) |
 
+## 移动端展示
+
+以下为桌面 Chrome 触控仿真截图，不是真机照片或真机验收；原 PC 实机画面与地图、背包截图仍保留在上方。
+
+| 横屏触控仿真 · 844×390 CSS px / DPR 3 | 竖屏触控仿真 · 320×568 CSS px / DPR 3 |
+| --- | --- |
+| [![移动端横屏触控仿真：844×390 CSS px，DPR 3](docs/images/mobile-landscape.png)](docs/images/mobile-landscape.png) | [![移动端竖屏触控仿真：320×568 CSS px，DPR 3](docs/images/mobile-portrait.png)](docs/images/mobile-portrait.png) |
+
 ## 开始游玩
 
-1. 使用桌面 **Chrome 或 Edge** 打开[试玩入口](https://ygtemple.github.io/dead-block/)，浏览器需支持 **WebGL2** 并启用 GPU 加速。单个游戏文件约 **16.5 MiB（17.3 MB）**，首次打开请等待加载。
-2. 点击开始进入游戏，页面会尝试锁定鼠标；若环境不支持锁定，**按住鼠标右键拖动**调整视角。
-3. 按任务提示找到周伯，靠近后按 **E** 交谈。随时用 **J** 查看任务、用 **M** 查看地图。
+1. 手机或 PC 浏览器打开[试玩入口](https://dead-block.netlify.app/)；需要支持 **WebGL2**。若主入口不可用，可用 [GitHub Pages 备用入口](https://ygtemple.github.io/dead-block/)。手机建议横屏，竖屏也可操作。首次打开需下载游戏并初始化模型，请耐心等待。
+2. 手机默认使用触控：左侧摇杆移动，右侧滑动看向；攻击与冲刺按住，跳跃点按，蹲伏切换，武器区循环切换武器。靠近角色时使用交互按钮；界面可打开地图。工具菜单提供手电、医疗包、背包、任务、操作模式与画质设置。
+3. PC 使用键盘和鼠标；点击开始进入游戏，页面会尝试锁定鼠标。若无法锁定，按住鼠标右键拖动调整视角。详细手机操作见[移动端指南](docs/MOBILE.md)，PC 键位见下表。
 
-**生存提醒**：打开背包会阻止玩家移动，其他实体仍可能行动，不能把它当作完整暂停。死亡会自动返回入口并重置本轮状态；当前没有跨刷新存档。
+**生存提醒**：打开背包不会暂停世界，其他实体仍可能行动。死亡会自动复位，而不是返回入口遮罩；当前没有跨刷新存档。
 
 ## 操作指南
 
@@ -72,10 +80,10 @@ python -m http.server 8000
 
 ## 实现与验证
 
-游戏入口为单个 [index.html](index.html)，内联 Three.js r187、贴图、GLB 资源及 WebAssembly 解码器。本仓库保留原件游戏内容。
+游戏入口为 [index.html](index.html)，由原单 HTML 发展为入口页与本地 [mobile-controls.js](mobile-controls.js)、[mobile-controls.css](mobile-controls.css) 控制文件；游戏资源与玩法保留，运行所需文件随项目提供，无需构建。
 
-现有基线在 **Chrome 158 / NVIDIA GeForce RTX 4060 Laptop GPU** 环境中完成，**20 项已执行检查全部通过**，覆盖启动、移动、战斗基础操作、手电、背包、任务日志、地图、右键拖动视角，以及自然死亡后自动回到入口。测试期间未捕获页面异常或失败请求，外部 HTTP(S) 请求为 0。
+[旧版验证记录](docs/VALIDATION.md)记载的是移动适配前的原单 HTML 版本，仅作为历史记录；当前桌面与触控仿真的独立结果见[移动端验收记录](docs/MOBILE-VALIDATION.md)。
 
-完整任务链、北门撤离、结局后重新开局和成功锁定鼠标尚未实测；Edge、其他浏览器、移动/触摸、断网模式、长时间稳定性与性能基准也未验证。
+当前独立桌面回归为 **20 PASS / 0 FAIL / 0 NOT_RUN**；四种手机尺寸的布局、多指移动/观察/攻击、松指与取消、战斗工具、面板及旋转恢复均通过触控仿真检查。可见大地图、主画布与小地图的省电→标准→省电切换已补验通过；自然对话的空格门禁、收起与恢复同一台词也已验证。测试环境是 Chrome 158 / RTX 4060 桌面触控仿真，不是真机验收。完整任务链、撤离结局与重新开局、真实失焦、手机自然死亡链、Android/iOS/WebView、安全区、地址栏变化及长时低端性能仍未覆盖。**移动适配新版本待本次发布与线上核验。** 详见[移动端指南](docs/MOBILE.md)、[验收记录](docs/MOBILE-VALIDATION.md)及[线上托管历史](docs/HOSTING.md)。
 
-更多信息：[验证记录](docs/VALIDATION.md) · [第三方来源与署名](THIRD_PARTY_NOTICES.md)
+更多信息：[旧版验证记录](docs/VALIDATION.md) · [移动端指南与验证状态](docs/MOBILE.md) · [线上托管验收](docs/HOSTING.md) · [第三方来源与署名](THIRD_PARTY_NOTICES.md)
