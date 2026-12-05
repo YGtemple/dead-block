@@ -1,5 +1,5 @@
 /* Touch extension for the existing full-canvas ruin. No external assets. */
-:root{--view-w:100vw;--view-h:100vh;--view-left:0px;--view-top:0px;--safe-top:max(12px,env(safe-area-inset-top,0px));--safe-right:max(12px,env(safe-area-inset-right,0px));--safe-bottom:max(12px,env(safe-area-inset-bottom,0px));--safe-left:max(12px,env(safe-area-inset-left,0px));--ui-surface:rgba(12,14,18,.88);--ui-line:rgba(232,228,220,.24);--ui-gold:#d6b76d}
+:root{--view-w:100vw;--view-h:100vh;--view-left:0px;--view-top:0px;--safe-top:max(12px,env(safe-area-inset-top,0px));--safe-right:max(12px,env(safe-area-inset-right,0px));--safe-bottom:max(12px,env(safe-area-inset-bottom,0px));--safe-left:max(12px,env(safe-area-inset-left,0px));--platform-badge-clearance:72px;--ui-surface:rgba(12,14,18,.88);--ui-line:rgba(232,228,220,.24);--ui-gold:#d6b76d}
 @supports(height:100dvh){:root{--view-h:100dvh}}
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -19,7 +19,7 @@ body[data-input-mode=pc] #touch-play-controls,body[data-input-mode=pc] #touch-lo
 #touch-stick-thumb{position:absolute;width:44px;height:44px;left:calc(50% - 22px);top:calc(50% - 22px);border:1px solid #d6b76d8c;border-radius:50%;background:#171a20a3;box-shadow:0 1px 8px #0005;pointer-events:none}
 .stick-caption{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:2px;color:#e8e4dca3;pointer-events:none}
 #touch-sprint{position:absolute;left:calc(var(--safe-left) + 128px);bottom:calc(var(--safe-bottom) + 4px);width:48px;height:48px;touch-action:none!important;z-index:2}
-#touch-combat{position:absolute;right:var(--safe-right);bottom:calc(var(--safe-bottom) + 44px);width:136px;height:188px;pointer-events:none;z-index:2}
+#touch-combat{position:absolute;right:var(--safe-right);bottom:calc(var(--safe-bottom) + var(--platform-badge-clearance));width:136px;height:188px;pointer-events:none;z-index:2}
 #touch-combat button{position:absolute;min-width:0;padding:0 3px}
 #touch-attack{right:0;bottom:64px;width:64px;height:64px;border-radius:50%!important;border-color:#d6b76d9c!important;background:#18191ec9!important;touch-action:none!important;font-size:15px!important}
 #touch-crouch{right:72px;bottom:72px;width:48px;height:48px}
@@ -65,7 +65,7 @@ body[data-input-mode=pc] #touch-play-controls,body[data-input-mode=pc] #touch-lo
 #ending{z-index:100}
 .ending-card{max-height:calc(var(--view-h) - 32px);max-width:calc(var(--view-w) - 24px);overflow:auto}
 #ending-restart{min-height:48px}
-/* Leave Netlify's injected lower-right 174 x 40 HUD visible and uncovered. */
+/* Keep Netlify's injected lower-right badge visible and interactive; reserve 72 CSS px below the combat cluster. */
 #weapon-hud{bottom:64px}
 #hint{bottom:56px}
 body[data-input-mode=touch] #hint,body[data-input-mode=touch] #drag-hint,body[data-input-mode=touch] #weapon-hud,body[data-input-mode=touch] #prompt{display:none!important}
@@ -97,13 +97,14 @@ body[data-game-modal=true] .quest-tracker-toggle{pointer-events:none}
   body[data-input-mode=touch] #quest-tracker{width:calc(var(--view-w) - var(--safe-left) - var(--safe-right) - 112px);max-width:240px;top:calc(var(--safe-top) + 64px)}
   #touch-sprint{left:var(--safe-left);bottom:calc(var(--safe-bottom) + 140px)}
   #touch-interact{bottom:calc(var(--safe-bottom) + 196px);width:96px}
+   @media(max-width:360px){#touch-stick{left:0}}
   body[data-input-mode=touch] #feed{top:calc(var(--safe-top) + 128px);max-width:130px}
   #lock-overlay .card{padding:24px 20px}
   #lock-overlay h1{font-size:28px;letter-spacing:4px}
 }
 @media(max-height:360px){
   body[data-input-mode=touch] .sequel-minimap{width:64px!important;height:64px!important}
-  body[data-input-mode=touch] #game-tools-nav{right:calc(var(--safe-right) + 76px)}
+  body[data-input-mode=touch] #game-tools-nav{right:calc(var(--safe-right) + 96px)}
   body[data-input-mode=touch] .quest-tracker-body{display:none}
   body[data-input-mode=touch] #quest-tracker{top:calc(var(--safe-top) + 56px);max-width:200px}
   #lock-overlay .card{padding:16px 24px}
