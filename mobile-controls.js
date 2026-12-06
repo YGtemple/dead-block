@@ -1,4 +1,5 @@
 // Dead Block: shared keyboard/mouse/touch input. No synthetic keyboard events.
+window.deadblockBoot?.initializing();
 const coarseTouch = () => navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches;
 let qualityMode = coarseTouch() ? 'low' : 'standard';
 const qualityListeners = new Set();
@@ -116,11 +117,11 @@ export function createMobileControls({ game, ui, renderer, camera }) {
 
   const entry = $('#lock-overlay');
   entry.setAttribute('role','dialog'); entry.setAttribute('aria-label','进入死区');
-  const start = document.createElement('button'); start.id = 'start-game'; start.type = 'button'; start.textContent = '开始游戏';
+  const start = $('#start-game');
   const entryOptions = document.createElement('div'); entryOptions.className = 'entry-mode';
   entryOptions.innerHTML = button('entry-mode-pc','键鼠') + button('entry-mode-touch','触控');
   const entryHelp = entry.querySelector('.small'); entryHelp.id = 'entry-controls-help';
-  entry.querySelector('.card').append(start, entryOptions);
+  entry.querySelector('.card').append(entryOptions);
   start.addEventListener('click', event => { event.stopPropagation(); actions.enter(); });
   entry.addEventListener('pointerdown', event => {
     if (!manualMode && event.pointerType === 'touch') setMode('touch', false);
@@ -132,6 +133,23 @@ export function createMobileControls({ game, ui, renderer, camera }) {
   });
   entry.addEventListener('keydown', event => {
     if (event.code === 'Enter' && event.target === entry) actions.enter();
+  });
+
+  const tracker = $('#quest-tracker');
+  const trackerToggle = tracker.querySelector('.quest-tracker-toggle');
+  const trackerBody = tracker.querySelector('.quest-tracker-body');
+  const trackerCollapsed = { pc: tracker.classList.contains('collapsed'), touch: true };
+  trackerBody.id = 'quest-tracker-details';
+  trackerToggle.setAttribute('aria-controls', trackerBody.id);
+  function syncTracker() {
+    const collapsed = tracker.classList.contains('collapsed');
+    trackerToggle.setAttribute('aria-expanded', String(!collapsed));
+    trackerToggle.setAttribute('aria-label', collapsed ? '展开任务目标与距离' : '收起任务目标与距离');
+    trackerToggle.textContent = mode === 'touch' ? (collapsed ? '＋' : '−') : (collapsed ? '▸' : '▾');
+  }
+  trackerToggle.addEventListener('click', () => {
+    trackerCollapsed[mode] = tracker.classList.contains('collapsed');
+    syncTracker();
   });
 
   function baseAllowed() { return focused && !document.hidden && game.entry.active && !game.stats.dead && !game.sequel.getState().ended; }
@@ -227,14 +245,16 @@ export function createMobileControls({ game, ui, renderer, camera }) {
     if (!['pc','touch'].includes(next)) return;
     releaseAll('mode'); mode = next; if (manual) manualMode = true;
     body.dataset.inputMode = mode;
+    tracker.classList.toggle('collapsed', trackerCollapsed[mode]);
+    syncTracker();
     if (mode === 'touch') { game.entry.releaseForModal(); lockSnapshot = null; }
-    setText(entryHelp, mode === 'touch' ? '左侧移动 · 右侧拖动视角 · 独立攻击键\n横屏视野更开阔，竖屏也可游玩' : 'WASD 移动 · 点击开始锁定鼠标；无法锁定时按住右键拖动');
+    setText(entryHelp, mode === 'touch' ? '左侧摇杆 移动 · 右侧拖动 视角 · 独立攻击键\n地图查看路线 · 展开任务查看目标与距离\n横屏视野更开阔，竖屏也可游玩' : 'WASD 移动 · Shift 冲刺 · 空格 跳跃 · Ctrl/C 下蹲\n1/2/3 或滚轮 切换武器 · 左键 攻击 · R 换弹 · F 手电\nE 交互 · Tab/I 背包 · J 任务 · M 地图 · H 医疗\n点击开始锁定鼠标；无法锁定时按住右键拖动视角');
     for (const id of ['mode-pc','entry-mode-pc']) $('#' + id).setAttribute('aria-pressed',String(mode === 'pc'));
     for (const id of ['mode-touch','entry-mode-touch']) $('#' + id).setAttribute('aria-pressed',String(mode === 'touch'));
     sync();
   }
   const actions = {
-    enter() { focused = true; game.entry.enter(); sync(); canvas.focus({preventScroll:true}); },
+    enter() { if (window.deadblockBoot?.getState() !== 'ready') return; focused = true; game.entry.enter(); sync(); canvas.focus({preventScroll:true}); },
     move(x, forward) {
       sync(); if (!worldAllowed()) return false;
       activeMovement = 'touch'; player.useAnalogInput(true); player.setMoveVector(x,forward); return true;
@@ -407,6 +427,7 @@ export function createMobileControls({ game, ui, renderer, camera }) {
     style.setProperty('--view-left',size.left+'px'); style.setProperty('--view-top',size.top+'px');
     camera.aspect=size.width/size.height; camera.updateProjectionMatrix();
     renderer.setPixelRatio(quality.effectiveDpr); renderer.setSize(size.width,size.height,false);
+    canvas.style.width=size.width+'px'; canvas.style.height=size.height+'px';
     renderer.shadowMap.enabled=quality.shadows;
   }
   window.addEventListener('resize',resize); window.addEventListener('orientationchange',() => { releaseAll('orientation'); resize(); });
@@ -421,6 +442,7 @@ export function createMobileControls({ game, ui, renderer, camera }) {
   const api = {
     actions, quality, viewport,
     canPlay: worldAllowed,
+    canSimulate: () => focused && !document.hidden && game.entry.active,
     get mode() { return mode; }, setMode,
     releaseAllHeldInputs: releaseAll,
     sync,

@@ -105,7 +105,7 @@ body[data-game-modal=true] .quest-tracker-toggle{pointer-events:none}
 @media(max-height:360px){
   body[data-input-mode=touch] .sequel-minimap{width:64px!important;height:64px!important}
   body[data-input-mode=touch] #game-tools-nav{right:calc(var(--safe-right) + 96px)}
-  body[data-input-mode=touch] .quest-tracker-body{display:none}
+  body[data-input-mode=touch] #quest-tracker .quest-tracker-body{display:flex}
   body[data-input-mode=touch] #quest-tracker{top:calc(var(--safe-top) + 56px);max-width:200px}
   #lock-overlay .card{padding:16px 24px}
   #lock-overlay h1{font-size:26px;margin-bottom:4px}
@@ -115,9 +115,24 @@ body[data-game-modal=true] .quest-tracker-toggle{pointer-events:none}
   .sheet-body{padding:12px 16px}
   .sequel-map-canvas{max-height:160px}
 }
+@media(orientation:landscape) and (max-height:360px){#touch-weapon{right:72px;bottom:128px}}
 body[data-input-mode=touch] #quest-tracker.quest-card{padding:0 8px;background:#0c0e12a6;border-color:#e8e4dc1f}
 body[data-input-mode=touch] #quest-stage.quest-tracker-title{font-size:12px;letter-spacing:1px}
 body[data-input-mode=touch] #quest-objective.quest-tracker-objective{font-size:12px;line-height:1.4}
 body[data-input-mode=touch] #quest-tracker .quest-tracker-body{margin-top:0}
 .sequel-map-header{min-height:56px;display:flex;align-items:center}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Compact touch task rail. The sole task hit target stays at the far left. */
+body[data-input-mode=touch] #quest-tracker{left:calc(var(--view-left) + var(--safe-left));top:calc(var(--view-top) + var(--safe-top) + 64px)}
+body[data-input-mode=touch] #quest-tracker.quest-card{padding:0 8px 0 0;border-left-color:#d6b76d80;background:#0c0e12c9}
+body[data-input-mode=touch] #quest-tracker .quest-tracker-head{min-height:44px;gap:3px}
+body[data-input-mode=touch] #quest-tracker .quest-tracker-toggle{order:-1;flex:0 0 44px;width:44px;height:44px;min-width:44px;padding:0;font-size:19px;color:#ffe9a8;touch-action:manipulation;border-radius:4px}
+body[data-input-mode=touch] #quest-tracker .quest-tracker-toggle:active{background:#463b25}
+body[data-input-mode=touch] #quest-stage.quest-tracker-title{flex:1;min-width:0;font-size:11px;line-height:1.4;letter-spacing:.5px}
+body[data-input-mode=touch] #quest-tracker .quest-tracker-body{display:flex;gap:6px;margin:0;padding:0 10px 10px;max-height:calc(var(--view-h) - var(--safe-top) - var(--safe-bottom) - 200px);overflow:auto;overscroll-behavior:contain;pointer-events:none}
+body[data-input-mode=touch] #quest-tracker.collapsed .quest-tracker-body{display:none}
+body[data-input-mode=touch] #quest-objective.quest-tracker-objective{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+body[data-input-mode=touch] #quest-tracker .quest-tracker-meta{font-size:11px;line-height:1.4;gap:6px}
+@media(orientation:portrait){body[data-input-mode=touch] #quest-tracker{max-width:224px}}
+@media(max-height:360px){body[data-input-mode=touch] #quest-tracker{top:calc(var(--view-top) + var(--safe-top) + 64px);max-width:200px}}

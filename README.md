@@ -4,6 +4,12 @@
 
 中文 · PC 与触控浏览器 · 第一人称废墟生存垂直切片
 
+<!-- current-iteration-status:start -->
+**2026-12-06：本轮候选本地验收，发布/线上徽章待最终核验。** 加载提示前置、真实绘制就绪门禁、触控任务折叠与旋转/矮屏修正已完成本地补验；四尺寸 normal 与慢传输、JS/CSS 404、WebGL 初始化拒绝及真实 Retry 分组均 PASS。当前 PC 原矩阵为两次各 **19 PASS + 1 原始 FAIL**，自然死亡复活已另做**独立专项 PASS**，不合并成一次新 20 项全 PASS。pending 为 5/5 PASS；原生 blur 仅一次完整冻结/恢复首帧通过，真实 hidden 与真机仍待核验。
+
+本轮尚未发布；最后已发布版本仍以根代理确认的原 `main`（`c375…` 基线）为准，完整提交与本轮新提交、部署关联由根代理最终回填。下方 `6e13812` 仅属历史。具体分组、候选三文件 SHA-256、原始失败与边界见[当前验收结论](docs/MOBILE-VALIDATION.md#当前结论)和[本轮托管状态](docs/HOSTING.md#本轮候选与待发布项2026-12-06)。
+<!-- current-iteration-status:end -->
+
 > 17:30，黄昏。穿过废弃街区，寻找幸存者，让广播重新响起。
 
 ![Dead Block 实机画面：黄昏街区中的第一人称持枪视角，显示生命、体力、任务指引与小地图](docs/images/in-game.png)
@@ -26,11 +32,11 @@
 
 ## 移动端展示
 
-以下为 2026-12-05 Netlify 线上运行的桌面 Chrome 158 触控仿真原图（DPR 3），不是真机照片；Android/iOS 真机尚未验收。原 PC 实机画面与地图、背包截图仍保留在上方。
+以下为 2026-12-06 本轮候选的**本地** Chrome 158.0.8127.88 / Intel UHD 桌面触控仿真原图，任务默认折叠，完整视口、未裁剪。素材 manifest 与 PNG 头已证实截图 DPR 为 2：横屏原图 1688×780、竖屏原图 640×1136；截图像素比与游戏省电渲染的 effective DPR 1 分别记录。这两张图不含线上平台徽章，不是真机或 12-05 线上 DPR 3 的画面。Android/iOS 真机尚未验收；原 PC 实机画面与地图、背包截图仍保留在上方。
 
-| 横屏触控仿真 · 844×390 CSS px / DPR 3 | 竖屏触控仿真 · 320×568 CSS px / DPR 3 |
+| 本地横屏触控仿真 · 844×390 CSS px / 截图 DPR 2 | 本地竖屏触控仿真 · 320×568 CSS px / 截图 DPR 2 |
 | --- | --- |
-| [![移动端横屏触控仿真：844×390 CSS px，DPR 3](docs/images/mobile-landscape.png)](docs/images/mobile-landscape.png) | [![移动端竖屏触控仿真：320×568 CSS px，DPR 3](docs/images/mobile-portrait.png)](docs/images/mobile-portrait.png) |
+| [![本地 Chrome 158、Intel UHD 横屏触控仿真：844×390 CSS px，截图 DPR 2，任务折叠，未裁剪](docs/images/mobile-landscape.png)](docs/images/mobile-landscape.png) | [![本地 Chrome 158、Intel UHD 竖屏触控仿真：320×568 CSS px，截图 DPR 2，任务折叠，未裁剪](docs/images/mobile-portrait.png)](docs/images/mobile-portrait.png) |
 
 ## 开始游玩
 
@@ -38,7 +44,9 @@
 2. 手机默认使用触控：左侧摇杆移动，右侧滑动看向；攻击与冲刺按住，跳跃点按，蹲伏切换，武器区循环切换武器。靠近角色时使用交互按钮；界面可打开地图。工具菜单提供手电、医疗包、背包、任务、操作模式与画质设置。
 3. PC 使用键盘和鼠标；点击开始进入游戏，页面会尝试锁定鼠标。若无法锁定，按住鼠标右键拖动调整视角。详细手机操作见[移动端指南](docs/MOBILE.md)，PC 键位见下表。
 
-**生存提醒**：打开背包不会暂停世界，其他实体仍可能行动。死亡会自动复位，而不是返回入口遮罩；当前没有跨刷新存档。
+**本轮候选的启动反馈**：约 17 MB 的大 module 已移到加载界面之后，HTML 前约 21 KB 即有可见 loading；状态依次为读取资源（resources）→ 初始化（initializing）→ 实际 render 后 ready，Start 在 ready 前禁用。15 秒只显示慢加载提示，不判定失败；JS/CSS 读取失败或 WebGL 初始化拒绝会显示可读原因，由用户点击 Retry 重试。此处描述本地候选，实际线上版本以[本轮托管状态](docs/HOSTING.md#本轮候选与待发布项2026-12-06)为准。
+
+**生存提醒**：页面聚焦且已经开始时，打开背包、工具、任务或地图只门禁玩家输入，AI 与战斗仍继续，不是全暂停。本轮候选在未开始的 pending、实际 blur 或 hidden 时冻结世界，恢复首帧不补算离开期间的步进；pending 与一次原生 blur 已有实证，真实 hidden 尚待核验。触控任务默认为 46 CSS px 高的折叠栏，可点击展开。死亡会自动复位，而不是返回入口遮罩；当前没有跨刷新存档。
 
 ## 操作指南
 
@@ -84,6 +92,6 @@ python -m http.server 8000
 
 [旧版验证记录](docs/VALIDATION.md)记载的是移动适配前的原单 HTML 版本，仅作为历史记录；当前桌面与触控仿真的独立结果见[移动端验收记录](docs/MOBILE-VALIDATION.md)。
 
-**当前状态（2026-12-05，代码 `6e13812`）：** 移动适配已上线，Netlify 线上四尺寸布局与核心多指触控 **PASS**；PC 独立基线保留为 **20 PASS / 0 FAIL / 0 NOT_RUN**，各阶段不合并计数。真机尚未验收；Pages 完整资源一致，但受当前网络限制，浏览器导航仍在 120 秒超时。详细证据与未覆盖范围见[移动端验收记录](docs/MOBILE-VALIDATION.md#当前结论)，分次加载样本与发布文件见[托管记录](docs/HOSTING.md)。
+**历史状态（2026-12-05，代码 `6e13812`，仅属当次发布）：** 移动适配已上线，Netlify 线上四尺寸布局与核心多指触控 **PASS**；PC 独立基线保留为 **20 PASS / 0 FAIL / 0 NOT_RUN**，各阶段不合并计数。真机尚未验收；Pages 完整资源一致，但受当前网络限制，浏览器导航仍在 120 秒超时。详细证据与当时未覆盖范围见[当次验收记录](docs/MOBILE-VALIDATION.md#2026-12-05-修正版发布与复核)，分次加载样本与发布文件见[托管历史](docs/HOSTING.md#2026-12-05-修正版发布历史)。
 
 更多信息：[旧版验证记录](docs/VALIDATION.md) · [移动端指南与验证状态](docs/MOBILE.md) · [线上托管验收](docs/HOSTING.md) · [第三方来源与署名](THIRD_PARTY_NOTICES.md)
