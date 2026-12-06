@@ -5,11 +5,11 @@
 ## 当前结论
 
 <!-- current-iteration-status:start -->
-**2026-12-06：本轮候选本地验收，发布/线上徽章待最终核验。** 最终 normal 99.740 秒、faults 101.150 秒均实际 exit 0，各自分组 PASS；四尺寸、两组旋转往返、任务折叠/展开、四类面板、44 CSS px / 原生命中、多指分别释放/cancel，以及慢流 24 KiB、JS/CSS 404、WebGL 初始化拒绝和真实 Retry 均有独立证据。normal 与故障恢复阶段错误均为 0，cleanup、portRefused、前后三文件指纹一致；故障注入期预期错误单列，不混入正常/恢复错误。
+**2026-12-06：优化已发布，分项证据与未覆盖范围保留。** 本地 normal 99.740 秒、faults 101.150 秒均 exit 0，覆盖四尺寸、两组旋转、任务/面板、多指、慢流、JS/CSS 404、WebGL 初始化拒绝和真实 Retry；normal/恢复阶段错误为 0，故障期预期错误单列。基于同一 HTML/JS 的两行 CSS 面板补修另通过四触控尺寸 + PC focused 本地验收（197×64 fixture，104.3 秒、exit 0），不能将 fixture 称为线上证据。
 
-修改前 PC 基线为独立 20+2 PASS；UI+simulation 候选两次原始结果均为 **19 PASS / 1 FAIL**。固定路线最近距敌 5.03 m、未建立 contact，故不能由该次观测判断复活 FAIL 或 PASS，原始报告仍保留。当前可表述为「原 PC 19 项和补充观察通过 + 自然死亡复活独立专项 PASS」，不能合并成一次新 20 项全 PASS。pending 为实际 5/5 PASS；原生 blur 仅 iteration 1 冻结/恢复首帧 PASS，整体 exit 1，真实 hidden 未覆盖。
+修改前 PC 为独立 20+2 PASS；本轮原 PC 两次仍是 **19 PASS / 1 FAIL**。自然死亡复活已另做**独立专项 PASS**，不能拼成一次新的 20 项全 PASS。pending 5/5 PASS；原生 blur 仅 iteration 1 完整通过、整体 exit 1，真实 hidden 未覆盖。
 
-本轮尚未发布；最后发布沿用根代理确认的原 `main`（`c375…` 基线），完整发布 SHA、本轮新 commit 与部署关联待根代理回填。旧 `6e13812` 仅属下方 2026-12-05 历史，不是本轮最新提交。下列候选仅以三文件 SHA-256 绑定；无生产 PASS 或本轮线上徽章通过声明。
+游戏代码 `7015d60814a05bfb27402ff9100fe8019ff1fa41` 已发布。真实 Netlify iframe 下，568×320 的 12/12 工具按钮滚达、60/60 原生命中、最小 48×48px、裁切与徽章零交集检查，以及撬棍/画质/返回点击通过。随后自然死亡重生关闭面板，中断背包流程：整个补验保持 **PARTIAL / 严格 FAIL（两轮均 exit 1）**，其余三尺寸 NOT_RUN，HTML inspector 缓存驱逐亦为 PARTIAL。未将其改写成全套线上 PASS；完整发布、传输和前次线上失败见[本轮托管状态](HOSTING.md#本轮发布与验收2026-12-06)。
 <!-- current-iteration-status:end -->
 
 ## 2026-12-06 本轮候选实证
@@ -39,13 +39,19 @@ I1  .deadblock-iteration-screenshots/mobile-images-manifest.json
 | 错误与清理 | PASS（本地） | M1/M3/M4 normalErrors 与 recoveryErrors 为空；M4 共 6 条记录均为 fault 阶段注入预期错误，未写成总 errors=0。Browser/Server 关闭、端口拒绝、sourceBefore/sourceAfter 三文件 SHA-256 相同。截图清理超时仍单列保留，见下节。 |
 | 内嵌资源与语法 | PASS（独立静态检查） | M1 的 34 URI（13 JPEG、21 GLB）、解码 12,186,307 bytes、43 个大 literal 保持；素材顺序、素材多重集合、43 literal 多重集合及语法均 PASS。该分组不与浏览器断言累加。 |
 
-本轮修正后候选指纹来自 M1/M2，M3/M4 前后也与之相同；它们是文件 SHA-256，不是 Git commit。候选 HTML 为约 17 MB 总入口，前置 loading 不代表资源体积已缩小。
+下表封存的是中间发布 `3342234` 的候选指纹，来自 M1/M2，M3/M4 前后也相同；不是最终 CSS 的指纹。最终 `7015d60` 的 HTML/JS 原字节未变，CSS 仅增加触控面板限高与避让规则。HTML 仍约 17 MB，前置 loading 不代表资源体积缩小。
 
 | 文件 | 字节数 | 本轮候选 SHA-256 |
 | --- | ---: | --- |
 | [index.html](../index.html) | 17,310,610 | `c2872e126990e977945bb57ff59b4d1768817a48c8e1c8028b997bd874f4ddfd` |
 | [mobile-controls.js](../mobile-controls.js) | 27,783 | `5ff638de2824a0b9d37f8fddcb4b3c6a530cb6af1c34486cc157cc582ccd9cdd` |
 | [mobile-controls.css](../mobile-controls.css) | 14,121 | `da82fd9998aa566b8aa829002bfb502b4da6543812fe0671ef290b7e61a0e4a3` |
+
+### 最终面板补修与指纹
+
+最终 `7015d60` 的 CSS 为 **14,468 B**，SHA-256 `e926a5f82029789cd77500ab4bb234ed698cb885537a3a34669f1b0250979836`；HTML/JS 使用上表原字节。两行规则将触控面板放在预留的 72px 平台区域之上，保留原生正文滚动，PC 规则未变。
+
+本地 `.deadblock-iteration-panel/summary.json` 为四触控尺寸与 PC 的 PASS_LOCAL_FIXTURE；568×320 面板 y18–230、徽章 y256 起，正文 153/482px，自然触摸滚至 329px，12 个工具按钮及背包任务等点击通过。线上 `.deadblock-iteration-panel/online-final-summary.json` 则为 PARTIAL / strict FAIL：真实徽章下 12/12、60/60 检查和撬棍/画质/返回已完成，后续自然死亡令背包任务流程中断；不混合为四尺寸 ONLINE PASS。HTML 缓存驱逐、首轮启动编排失败、一次工具修正及两轮 exit 1 原样保留；两轮浏览器 72.238 秒，整体墙钟超过 300 秒预算。产品、旧证据前后 hash 不变，清理完成。
 
 ### 世界冻结与面板语义
 
@@ -78,7 +84,7 @@ N1 实际命令如下，运行 103.478 秒、exit 0；它独立补齐自然死�
 
 I1 证实横屏 844×390 与竖屏 320×568 的折叠任务截图均来自 M3 成功本地候选，完整视口、逐字节复制、未裁剪/缩放/拼接；真实 PNG 分别为 1688×780、640×1136，截图 DPR 2，renderer effective DPR 1。宿主是 Chrome 158.0.8127.88 / Intel UHD 桌面触控仿真；不是 12-05 线上 DPR 3、不是 physical phone。本地 fixture 不含平台徽章，线上徽章为 NOT_APPLICABLE，不能作为线上避让 PASS。
 
-除上文真实 hidden 与真机边界外，动态安全区/地址栏、长时低端设备性能、地图自然滚动、手机自然面板/死亡链、自然 NPC 与完整任务链/北门撤离/结局/重新开局仍未覆盖。本节不提供 Netlify/Pages 发布、生产资源一致性、线上浏览器可玩性或实际平台徽章的结论，发布字段以[本轮托管状态](HOSTING.md#本轮候选与待发布项2026-12-06)为准；历史线上通过不迁移到本轮。
+除上文真实 hidden 与真机边界外，动态安全区/地址栏、长时低端设备性能、地图自然滚动、手机自然面板/死亡链、自然 NPC 与完整任务链/北门撤离/结局/重新开局仍未覆盖。本节不提供 Netlify/Pages 发布、生产资源一致性、线上浏览器可玩性或实际平台徽章的结论，发布字段以[本轮托管状态](HOSTING.md#本轮发布与验收2026-12-06)为准；历史线上通过不迁移到本轮。
 
 ## 2026-12-05 结论快照（历史）
 

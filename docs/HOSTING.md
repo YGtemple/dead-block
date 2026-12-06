@@ -2,21 +2,30 @@
 
 > 更新至 2026-12-06。本轮本地证据与发布状态分列，最终发布字段以紧随其后的可替换块为准；下面 2026-12-04/05 发布、传输与浏览器记录均为历史，不继承为本轮线上结果。不同版本、压缩方式及阶段的计时与 PASS 数不混算，所有访问样本只代表当时机器和网络。
 
-## 本轮候选与待发布项（2026-12-06）
+## 本轮发布与验收（2026-12-06）
 
 <!-- current-iteration-hosting:start -->
-**本轮候选本地验收，发布/线上徽章待最终核验。** 尚未执行本轮 Git 提交、发布或生产核验；本文件不新增虚构的 commit、Pages run、Netlify deploy 或线上 PASS。最后已发布版本仍为根代理确认的原 `main`（`c375…` 基线），完整 SHA 与既有部署关联由根代理回填；`6e13812` 仅是下方 2026-12-05 历史，不能充当本轮最新提交。
+**优化已发布，分项证据与未覆盖范围保留。** 本轮起点是 `c375aa4b51e000c06afcb9f0562d7c06a7799f03`。中间发布 `3342234749246389e883353bf12635219fd3f3e5` 的生产检查发现 568×320 工具面板裁切和真实徽章遮挡，随后以两行 CSS 补修发布；失败报告没有覆盖或追溯改为 PASS。
 
-| 本轮字段 | 当前值 / 根代理最终集成要求 |
+| 项目 | 实际发布与验证结果 |
 | --- | --- |
-| 最后已发布基线 | 原 `main` 的 `c375…`；完整 SHA 与既有部署关联待回填，不推测。 |
-| 本轮新 commit | 待根代理提交后填写真实 SHA；候选三文件 SHA-256 见[本轮候选指纹](MOBILE-VALIDATION.md#启动触控与资源完整性)。 |
-| 自然死亡专项 | 独立 PASS：103.478 秒、exit 0；原 PC 两次 19 PASS / 1 原始 FAIL 保留，不拼为一次新 20 项全 PASS。根代理集成证据路径即可，见[自然专项](MOBILE-VALIDATION.md#pc-自然死亡复活独立补验)。 |
-| 本轮 Pages / Netlify | 未发布、未线上验收；待实际 run/deploy、状态、发布时间与 commit 关联。 |
-| 生产完整 HTML/JS/CSS | 待部署后独立下载，逐文件核对字节与 SHA-256；本地三 hash 一致不等于生产一致。 |
-| 线上启动、布局与徽章 | 待浏览器真实核验四尺寸、旋转、多指、ready/Start 与 Retry、实际平台徽章；本地 fixture 徽章 NOT_APPLICABLE。 |
-| 当前展示图 | 本地 Chrome 158 / Intel UHD 桌面触控仿真，未裁剪 PNG、截图 DPR 2；不是线上 DPR 3 或真机。 |
+| 最终游戏代码 | `7015d60814a05bfb27402ff9100fe8019ff1fa41`，父提交 `3342234`；Git Database blob/tree/commit 校验，`force:false` 更新 main 后 GET 确认。后续仅文档提交不改变这份游戏代码。 |
+| GitHub Pages | [run 47616455437](https://github.com/YGtemple/dead-block/actions/runs/47616455437)，对应 `7015d60`，completed / success。CSS HTTP 200、14,468 B，SHA-256 `e926a5f82029789cd77500ab4bb234ed698cb885537a3a34669f1b0250979836`。 |
+| Netlify | deploy `6b14fbf8a51f941090ddddb2`，production / main / ready，commit `7015d60`，发布于 `2026-12-06T06:09:03.115Z`。线上浏览器实际 CSS/JS 完整响应指纹一致。 |
+| 代码边界 | 补修只新增两行 CSS，14,121 → 14,468 B；HTML 与 JS 相对 `3342234` 完全未变。 |
+| 线上面板补验 | 568×320、真实 197×64 Netlify iframe：12 个工具按钮、60 命中点、48px 下限、完整边界/祖先裁切/徽章零交集及撬棍/画质/返回点击通过。随后自然死亡重生关闭面板，背包任务流程中断；整体 PARTIAL / 严格 FAIL，两轮各 exit 1，其他三尺寸 NOT_RUN。 |
+| 本地面板补验 | 四触控尺寸及 1280×720 PC 均 PASS，104.3 秒、exit 0；本地 197×64 fixture 不是线上 PASS。 |
+| 其他测试 | 原 PC 两次 19 PASS / 1 FAIL 保留，自然死亡复活独立专项 PASS；本地 normal 与 faults 分组 PASS，不合并套数。 |
+| 展示图与备用包 | 展示图为本地 Chrome 158 / Intel UHD 触控仿真、未裁剪 DPR 2 PNG。备用 ZIP 在最终交付时按同一五文件游戏内容封存，工作区 manifest 绑定实际提交；下方旧 ZIP 数据仅属历史。 |
 <!-- current-iteration-hosting:end -->
+
+### 本轮中间发布的网络与浏览器记录
+
+`3342234` 的 Netlify deploy 为 `6b14d5aa5a470dd58dcc7143`，Pages [run 47603174319](https://github.com/YGtemple/dead-block/actions/runs/47603174319) 成功。线上原 normal 四尺寸、旋转、多指、常驻控件均通过；新增工具面板专项发现真实裁切/徽章相交，且结束指纹复取 fetch failed，原报告整体保留 FAIL。独立浏览器补取的 JS/CSS 完整一致，HTML inspector 缓存驱逐为 PARTIAL。
+
+独立原始下载总耗时 135.178 秒、exit 3：Netlify HTML HTTP 200、17,311,145 B、SHA-256 `ccb873441829a4dc88abd9b307a5e12592deffb77b973ddd6bc40654ed878fc3`，仅多出 326 B 平台注释与 209 B HUD 脚本；游戏原始 17,310,610 B 完全一致。保留 raw 差异，没有静默规范化成 raw PASS。Netlify 与 Pages 的 JS/CSS 四个响应完整精确一致。Pages HTML 在 120.003 秒只收到 4,880,576 B，仍未验证完整 HTML 与可玩性。最终补修 HTML/JS 字节未变，沿用此独立证据的适用范围；未声称最终浏览器拿到完整 HTML hash。
+
+最终线上补验的正常 pageerror/requestfailed/HTTP/console/域外错误均为 0；两轮浏览器累计 72.238 秒，含准备整理的墙钟超过 300 秒预算，原样记录。所有 context、CDP、browser 关闭，端口拒绝，所属进程剩余 0，source 前后 hash 不变。
 
 ### 本地证据与发布边界
 
