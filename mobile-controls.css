@@ -33,6 +33,8 @@ body[data-input-mode=pc] #touch-play-controls,body[data-input-mode=pc] #touch-lo
 .game-sheet,.panel{z-index:90;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,calc(var(--view-w) - var(--safe-left) - var(--safe-right)));max-height:calc(var(--view-h) - var(--safe-top) - var(--safe-bottom) - 12px);overflow:hidden;border:1px solid #e8e4dc33;border-radius:8px;background:#0c0e12f5;color:#e8e4dc;padding:0;box-shadow:0 16px 60px #0007;font-size:15px;line-height:1.6}
 .game-sheet{display:flex;flex-direction:column}
 .panel.open{display:flex;flex-direction:column}
+/* Keep touch sheets and their native scrollport above the platform badge. */
+body[data-input-mode=touch] .game-sheet,body[data-input-mode=touch] .panel{top:calc(var(--view-top) + (var(--view-h) - var(--platform-badge-clearance)) / 2);max-height:calc(var(--view-h) - var(--safe-top) - var(--safe-bottom) - var(--platform-badge-clearance) - 12px)}
 .sheet-heading{display:flex;flex:none;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:8px 12px 8px 20px;border-bottom:1px solid #e8e4dc24;background:#14171d;position:relative}
 .sheet-heading h2,.sheet-heading .panel-title{margin:0;font-size:17px;letter-spacing:2px}
 .sheet-heading button{flex:none;min-width:48px;min-height:48px;padding:0 8px;background:#ffffff08;border:1px solid var(--ui-line);border-radius:5px;font-size:13px}
